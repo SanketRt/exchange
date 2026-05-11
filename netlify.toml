@@ -1,11 +1,57 @@
-[build]
-  command = "npm run build"
-  publish = "build"
+# Netlify config for the Crypto Exchange app.
+#
+# This repo deploys as its own Netlify site. The React app and its mock API
+# (Express backend ported to Netlify Functions) both live under the
+# /projects/exchange/ path, so the same URLs work whether you hit this site
+# directly or via a proxy on sanketr.com.
+#
+# To surface it at https://sanketr.com/projects/exchange, add this to the
+# *portfolio* site's netlify.toml — ABOVE any catch-all/SPA redirect it has:
+#
+#   [[redirects]]
+#     from = "/projects/exchange/*"
+#     to = "https://<this-site-name>.netlify.app/projects/exchange/:splat"
+#     status = 200
+#
+# Local dev:  npm i -g netlify-cli  &&  netlify dev   (serves the app + functions
+# with these redirects at http://localhost:8888/projects/exchange/)
 
+[build]
+  command = "cd client && npm install && npm run build"
+  publish = "client/build"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "18"
+  # Emit the CRA build into a /projects/exchange subfolder of the publish dir,
+  # matching `homepage` in client/package.json.
+  BUILD_PATH = "build/projects/exchange"
+
+# --- API: mock backend, served by Netlify Functions ---
+[[redirects]]
+  from = "/projects/exchange/api/v1/orderbook/*"
+  to = "/.netlify/functions/orderbook"
+  status = 200
+
+[[redirects]]
+  from = "/projects/exchange/api/v1/trades/*"
+  to = "/.netlify/functions/trades"
+  status = 200
+
+[[redirects]]
+  from = "/projects/exchange/api/v1/order"
+  to = "/.netlify/functions/order"
+  status = 200
+
+# --- SPA fallback (must come after the API rules; only applies to paths
+#     that aren't real files, so static assets are still served directly) ---
 [[redirects]]
   from = "/projects/exchange/*"
   to = "/projects/exchange/index.html"
   status = 200
 
-[build.environment]
-  NODE_VERSION = "18"
+# Bare site root -> the app
+[[redirects]]
+  from = "/"
+  to = "/projects/exchange/"
+  status = 301

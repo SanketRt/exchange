@@ -5,6 +5,7 @@ import {
   LinearScale,
   PointElement,
   LineElement,
+  LineController,
   Title,
   Tooltip,
   Legend,
@@ -13,6 +14,9 @@ import {
 } from 'chart.js';
 import { Chart } from 'react-chartjs-2';
 import 'chartjs-adapter-date-fns';
+// Candlestick chart components (registered below alongside the core ones)
+import { CandlestickController, CandlestickElement, OhlcController, OhlcElement } from 'chartjs-chart-financial';
+import { API_ENDPOINTS } from '../api/config';
 
 // Register the components we need from Chart.js
 ChartJS.register(
@@ -20,15 +24,13 @@ ChartJS.register(
   LinearScale,
   PointElement,
   LineElement,
+  LineController,
   BarElement,
   Title,
   Tooltip,
   Legend,
   TimeScale
 );
-
-// Import and register the candlestick chart components
-import { CandlestickController, CandlestickElement, OhlcController, OhlcElement } from 'chartjs-chart-financial';
 
 // Register the candlestick controller and element
 ChartJS.register(CandlestickController, CandlestickElement, OhlcController, OhlcElement);
@@ -76,7 +78,7 @@ const PriceChart = () => {
   // API calls with full URLs for development
   const fetchOrderBook = async () => {
     try {
-      const response = await fetch('http://localhost:3000/api/v1/orderbook/BTC-USD');
+      const response = await fetch(API_ENDPOINTS.orderbook('BTC-USD'));
       if (!response.ok) throw new Error('Failed to fetch order book');
       setIsConnected(true);
       return await response.json();
@@ -89,7 +91,7 @@ const PriceChart = () => {
 
   const fetchTrades = async () => {
     try {
-      const response = await fetch('http://localhost:3000/api/v1/trades/BTC-USD');
+      const response = await fetch(API_ENDPOINTS.trades('BTC-USD'));
       if (!response.ok) throw new Error('Failed to fetch trades');
       setIsConnected(true);
       return await response.json();

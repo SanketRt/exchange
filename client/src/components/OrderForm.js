@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import './components.css';
+import { API_ENDPOINTS } from '../api/config';
 
 const OrderForm = () => {
   const [orderData, setOrderData] = useState({
@@ -37,8 +38,7 @@ const OrderForm = () => {
         throw new Error('Please enter a valid quantity');
       }
 
-      // Fixed: Use the correct API endpoint
-      const response = await fetch('http://localhost:3000/api/v1/order', {
+      const response = await fetch(API_ENDPOINTS.order(), {
         method: 'POST',
         headers: { 
           'Content-Type': 'application/json',

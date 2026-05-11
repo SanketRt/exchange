@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { API_ENDPOINTS } from '../api/config';
 
 const OrderBook = () => {
   const [orderBook, setOrderBook] = useState({
@@ -14,8 +15,8 @@ const OrderBook = () => {
   useEffect(() => {
     const fetchOrderBook = async () => {
       try {
-        const response = await fetch('http://localhost:3000/api/v1/orderbook/BTC-USD');
-        
+        const response = await fetch(API_ENDPOINTS.orderbook('BTC-USD'));
+
         if (!response.ok) {
           throw new Error('Failed to fetch order book');
         }

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './components.css';
+import { API_ENDPOINTS } from '../api/config';
 
 const TradeHistory = () => {
   const [trades, setTrades] = useState([]);
@@ -8,9 +9,8 @@ const TradeHistory = () => {
   useEffect(() => {
     const fetchTrades = async () => {
       try {
-        // Fixed: Use the correct API endpoint
-        const response = await fetch('http://localhost:3000/api/v1/trades/BTC-USD');
-        
+        const response = await fetch(API_ENDPOINTS.trades('BTC-USD'));
+
         if (!response.ok) {
           throw new Error('Failed to fetch trades');
         }

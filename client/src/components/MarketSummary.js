@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './components.css';
+import { API_ENDPOINTS } from '../api/config';
 
 const MarketSummary = () => {
   const [marketData, setMarketData] = useState({
@@ -17,10 +18,9 @@ const MarketSummary = () => {
   useEffect(() => {
     const fetchMarketSummary = async () => {
       try {
-        // Fixed: Use the correct API endpoints that actually exist
         const [orderBookResponse, tradesResponse] = await Promise.all([
-          fetch('http://localhost:3000/api/v1/orderbook/BTC-USD'),
-          fetch('http://localhost:3000/api/v1/trades/BTC-USD')
+          fetch(API_ENDPOINTS.orderbook('BTC-USD')),
+          fetch(API_ENDPOINTS.trades('BTC-USD'))
         ]);
         
         if (!orderBookResponse.ok || !tradesResponse.ok) {
