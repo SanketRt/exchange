@@ -2,8 +2,7 @@
 
 A modern cryptocurrency trading platform with real-time market simulation, featuring interactive candlestick charts, order book visualization, and a complete trading interface. Built with React frontend and Node.js backend with realistic market data simulation.
 
-![Exchange Interface](media/test_frontend.png)
-*Live cryptocurrency exchange interface with real-time data updates*
+**Write-up:** [sanketr.com/projects/crypto-exchange](https://sanketr.com/projects/crypto-exchange/)
 
 ## Current Implementation Status
 
